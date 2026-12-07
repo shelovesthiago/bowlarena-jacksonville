@@ -14,6 +14,7 @@ Static HTML and CSS only. No framework, no build step and no backend.
 | `parties.html` | Birthday party times, deposit, itinerary and party policies |
 | `food-arcade.html` | Snack-bar highlights, full menu image, bar note, arcade and prize counter |
 | `pro-shop.html` | Products, drilling and ball-service pricing |
+| `news.html` | News: ticket sales, events, giveaways, hiring. Built automatically from `news.js` |
 | `about.html` | Business history, contact information, hours and directions |
 
 ## Shared files
@@ -64,3 +65,14 @@ The site can also be hosted on Cloudflare Pages, Netlify, GitHub Pages or tradit
 - Replace or add photographs with business-owned photos of parties, the arcade and the Pro Shop.
 - Obtain permission to use the business's branding and photographs.
 - Transfer the Vercel project to the owner's account and connect the owner's domain after approval.
+
+## Posting news
+
+All news lives in **`news.js`**. It feeds both the News page and the rotating banner at the top of every page, so each update is written once.
+
+- Each post is one block between `{` and `}`. Instructions are at the top of the file.
+- A post with a `banner` shows in the top banner on every page, rotating with that page's own notice every 6 seconds. Remove the banner lines to keep a post on the News page only.
+- `expires: "YYYY-MM-DD"` takes a post down automatically after that date.
+- Ticket games disappear on their own after they're played, and the ticket post disappears after the last game.
+- `site.js` runs the banner, the News page and the Apple Maps / Google Maps chooser. It normally never needs editing.
+
